@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heo Việt - Tư Vấn Giống Heo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2D6A4F;
+            --secondary-green: #52B788;
+            --brown-earth: #7F5539;
+            --light-bg: #F8F9FA;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 2px solid #E9ECEF;
+        }
+        .form-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--brown-earth);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .form-select, .form-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #DEE2E6;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-select:focus, .form-input:focus {
+            border-color: var(--secondary-green);
+        }
+        .logo-text {
+            color: var(--primary-green);
+            font-weight: 800;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .logo-v {
+            color: var(--brown-earth);
+        }
+        .hidden-section {
+            display: none;
+        }
+        .pig-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+        }
+    </style>
+</head>
+<body class="pb-10">
+
+    <!-- Header / Logo -->
+    <header class="p-6 text-center">
+        <div class="flex flex-col items-center justify-center">
+            <div class="logo-text">
+                H<span class="mx-1 text-4xl">🐷</span><span class="logo-v">V</span>
+            </div>
+            <p class="font-bold text-xl tracking-widest text-emerald-800">HEO VIỆT</p>
+            <p class="text-xs text-gray-500 italic">Bởi chuyên gia Nguyễn Khả Ái</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="hero-section" class="container mx-auto px-4 mt-8">
+        <div class="card p-8 text-center bg-white max-w-2xl mx-auto border-t-8 border-green-700">
+            <h1 class="text-3xl md:text-4xl text-green-900 mb-6 leading-tight">
+                TƯ VẤN GIỐNG HEO PHÙ HỢP CHO TỪNG HỘ CHĂN NUÔI
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8">
+                Nhập điều kiện chăn nuôi thực tế, hệ thống sẽ đề xuất giống heo phù hợp nhất cho bạn.
+            </p>
+            <button onclick="startConsultation()" class="btn-primary px-10 py-5 rounded-full text-2xl font-bold shadow-xl w-full md:w-auto">
+                <i class="fas fa-play-circle mr-2"></i> BẮT ĐẦU TƯ VẤN
+            </button>
+            <div class="mt-10 grid grid-cols-3 gap-4 opacity-50">
+                <div class="text-center">
+                    <i class="fas fa-temperature-high text-2xl"></i>
+                    <p class="text-xs mt-1">Nhiệt độ</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-wallet text-2xl"></i>
+                    <p class="text-xs mt-1">Vốn</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                    <p class="text-xs mt-1">Quy mô</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Form Section -->
+    <section id="form-section" class="container mx-auto px-4 mt-8 hidden-section">
+        <div class="card p-6 md:p-10 max-w-3xl mx-auto">
+            <div class="flex items-center mb-8">
+                <button onclick="backToHero()" class="text-gray-400 hover:text-green-700 mr-4">
+                    <i class="fas fa-arrow-left text-2xl"></i>
+                </button>
+                <h2 class="text-2xl font-bold text-green-800">Thông tin chăn nuôi của bà con</h2>
+            </div>
+
+            <form id="consultation-form" class="space-y-8">
+                <!-- Group 1: General Info -->
+                <div class="bg-green-50 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-green-700 mb-4 border-b border-green-200 pb-2"><i class="fas fa-map-marker-alt mr-2"></i>Cơ bản</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">1. Khu vực chăn nuôi</label>
+                            <select name="region" class="form-select">
+                                <option value="bac">Miền Bắc</option>
+                                <option value="trung">Miền Trung</option>
+                                <option value="nam">Miền Nam</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">2. Nhiệt độ môi trường</label>
+                            <select name="temp" class="form-select">
+                                <option value="cool">Mát mẻ (dưới 25°C)</option>
+                                <option value="avg">Trung bình (25-32°C)</option>
+                                <option value="hot">Nóng (trên 32°C)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Resources -->
+                <div class="bg-amber-50 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-amber-700 mb-4 border-b border-amber-200 pb-2"><i class="fas fa-building mr-2"></i>Cơ sở vật chất & Vốn</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">3. Diện tích chuồng (m²)</label>
+                            <input type="number" name="area" placeholder="VD: 50" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">4. Vốn đầu tư ban đầu</label>
+                            <select name="capital" class="form-select">
+                                <option value="low">Dưới 50 triệu</option>
+                                <option value="mid">50 - 200 triệu</option>
+                                <option value="high">Trên 200 triệu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">7. Hình thức chuồng</label>
+                            <select name="stable_type" class="form-select">
+                                <option value="open">Chuồng hở (thông thoáng tự nhiên)</option>
+                                <option value="closed">Chuồng kín (có máy lạnh/quạt)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">8. Khả năng làm mát</label>
+                            <select name="cooling" class="form-select">
+                                <option value="good">Tốt (giữ mát được mùa hè)</option>
+                                <option value="bad">Kém (chuồng rất nóng)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Purpose -->
+                <div class="bg-blue-50 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-blue-700 mb-4 border-b border-blue-200 pb-2"><i class="fas fa-bullseye mr-2"></i>Mục tiêu</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">5. Mục đích nuôi</label>
+                            <select name="purpose" class="form-select">
+                                <option value="meat">Nuôi lấy thịt</option>
+                                <option value="breed">Nuôi nái sinh sản</option>
+                                <option value="seed">Nuôi heo giống (con giống)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">6. Kinh nghiệm nuôi</label>
+                            <select name="exp" class="form-select">
+                                <option value="new">Mới bắt đầu</option>
+                                <option value="some">Đã nuôi vài lứa</option>
+                                <option value="expert">Nuôi lâu năm / Chuyên nghiệp</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 4: Operations -->
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-gray-700 mb-4 border-b border-gray-200 pb-2"><i class="fas fa-utensils mr-2"></i>Vận hành hàng ngày</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">9. Nguồn thức ăn chính</label>
+                            <select name="food" class="form-select">
+                                <option value="industrial">Cám công nghiệp</option>
+                                <option value="mix">Tự phối trộn / Tận dụng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">10. Nguồn nước</label>
+                            <select name="water" class="form-select">
+                                <option value="clean">Nước máy / Giếng khoan sạch</option>
+                                <option value="natural">Nước ao hồ / Sông suối</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">11. Mức độ dịch bệnh khu vực</label>
+                            <select name="disease" class="form-select">
+                                <option value="low">An toàn (ít dịch bệnh)</option>
+                                <option value="high">Nguy cơ cao (có dịch xung quanh)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">12. Thời gian chăm sóc/ngày</label>
+                            <select name="time" class="form-select">
+                                <option value="part">Ít (có việc khác)</option>
+                                <option value="full">Nhiều (chuyên tâm nuôi)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 5: Output -->
+                <div class="bg-purple-50 p-4 rounded-xl">
+                    <h3 class="text-lg font-bold text-purple-700 mb-4 border-b border-purple-200 pb-2"><i class="fas fa-truck mr-2"></i>Đầu ra & Quy mô</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">13. Quy mô đàn dự kiến (con)</label>
+                            <input type="number" name="scale" placeholder="VD: 20" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">14. Hình thức đầu ra</label>
+                            <select name="output" class="form-select">
+                                <option value="dealer">Bán cho thương lái</option>
+                                <option value="company">Bán cho công ty (liên kết)</option>
+                                <option value="self">Tự giết mổ / Bán lẻ</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">15. Thời gian mong muốn xuất bán</label>
+                            <select name="period" class="form-select">
+                                <option value="fast">Càng nhanh càng tốt</option>
+                                <option value="normal">Đúng kỳ hạn (4-6 tháng)</option>
+                                <option value="quality">Ưu tiên chất lượng thịt (nuôi lâu hơn)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="button" onclick="calculateResult()" class="btn-primary w-full py-5 rounded-2xl text-2xl font-bold shadow-2xl">
+                        NHẬN KẾT QUẢ TƯ VẤN
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="result-section" class="container mx-auto px-4 mt-8 hidden-section">
+        <div class="card p-8 max-w-2xl mx-auto text-center border-t-8 border-green-600">
+            <h2 class="text-3xl font-bold text-green-800 mb-2">Kết Quả Đề Xuất</h2>
+            <p class="text-gray-500 mb-6">Dựa trên điều kiện của bà con, Heo Việt gợi ý:</p>
+            
+            <div id="result-content" class="space-y-6">
+                <!-- Recommendations will be injected here -->
+            </div>
+
+            <div class="mt-10 border-t pt-8">
+                <button onclick="backToHero()" class="text-green-700 font-bold hover:underline">
+                    <i class="fas fa-redo mr-2"></i> Thực hiện tư vấn mới
+                </button>
+            </div>
+            
+            <div class="mt-6 p-4 bg-yellow-50 rounded-xl text-left">
+                <p class="text-sm text-yellow-800">
+                    <i class="fas fa-info-circle mr-1"></i> <strong>Lưu ý:</strong> Đây là tư vấn dựa trên thuật toán sơ bộ. Bà con nên liên hệ trực tiếp chuyên gia Nguyễn Khả Ái để được khảo sát thực tế trước khi nhập giống.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function startConsultation() {
+            document.getElementById('hero-section').classList.add('hidden-section');
+            document.getElementById('form-section').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+
+        function backToHero() {
+            document.getElementById('form-section').classList.add('hidden-section');
+            document.getElementById('result-section').classList.add('hidden-section');
+            document.getElementById('hero-section').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+
+        function calculateResult() {
+            const form = document.getElementById('consultation-form');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Simple logic for breed recommendation
+            let breedTitle = "";
+            let breedDesc = "";
+            let breedFeatures = [];
+            let image = "🐷";
+
+            // Purpose logic
+            if (data.purpose === 'meat') {
+                if (data.exp === 'new' || data.stable_type === 'open') {
+                    breedTitle = "Heo lai (Landrace x Yorkshire x Duroc)";
+                    breedDesc = "Loại heo này rất phổ biến, dễ nuôi, sức đề kháng cao và phù hợp với điều kiện chuồng hở tại Việt Nam.";
+                    breedFeatures = ["Dễ thích nghi", "Tăng trưởng khá", "Thịt ngon, tỉ lệ nạc tốt"];
+                } else {
+                    breedTitle = "Heo Duroc (Dòng siêu nạc)";
+                    breedDesc = "Phù hợp cho hộ có kinh nghiệm và chuồng trại kín. Tốc độ lớn cực nhanh và tỷ lệ nạc cao nhất.";
+                    breedFeatures = ["Lớn rất nhanh", "Tỷ lệ nạc cao", "Giá bán đầu ra cao"];
+                }
+            } else if (data.purpose === 'breed') {
+                breedTitle = "Heo nái Yorkshire hoặc Landrace";
+                breedDesc = "Đây là những giống heo nái mắn đẻ, khéo nuôi con và khả năng sinh sản ổn định.";
+                breedFeatures = ["Mắn đẻ (10-12 con/lứa)", "Nhiều sữa", "Hiền lành"];
+            } else {
+                breedTitle = "Heo Rừng Lai hoặc Heo Bản Địa";
+                breedDesc = "Nếu mục tiêu là cung cấp con giống đặc sản, heo rừng lai là lựa chọn bền vững, ít bệnh tật.";
+                breedFeatures = ["Chịu khổ tốt", "Thịt đặc sản", "Giá giống ổn định"];
+            }
+
+            // Adjust based on capital
+            if (data.capital === 'low' && data.purpose === 'meat') {
+                breedTitle = "Heo Móng Cái hoặc Heo Lai F1";
+                breedDesc = "Phù hợp vốn ít, tận dụng được thức ăn sẵn có tại địa phương, sức đề kháng cực tốt.";
+            }
+
+            const resultContent = document.getElementById('result-content');
+            resultContent.innerHTML = `
+                <div class="bg-green-50 rounded-2xl p-6 border-2 border-green-200">
+                    <div class="text-6xl mb-4">${image}</div>
+                    <h3 class="text-2xl font-bold text-green-900 mb-2">${breedTitle}</h3>
+                    <p class="text-gray-700 leading-relaxed">${breedDesc}</p>
+                </div>
+                <div class="text-left">
+                    <h4 class="font-bold text-lg text-brown-earth mb-3">Ưu điểm nổi bật:</h4>
+                    <ul class="space-y-2">
+                        ${breedFeatures.map(f => `<li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-2"></i> ${f}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="bg-white p-4 rounded-xl border-2 border-dashed border-gray-300">
+                    <p class="font-bold text-gray-800">Lời khuyên từ chuyên gia Nguyễn Khả Ái:</p>
+                    <p class="text-gray-600 italic">"Với nhiệt độ ${data.temp === 'hot' ? 'nóng' : 'ổn định'} tại vùng ${data.region === 'bac' ? 'Miền Bắc' : (data.region === 'nam' ? 'Miền Nam' : 'Miền Trung')}, bà con cần chú ý ${data.cooling === 'bad' ? 'cải thiện hệ thống phun sương' : 'duy trì độ thông thoáng'} và tiêm phòng đầy đủ."</p>
+                </div>
+                <div class="mt-4">
+                    <a href="tel:0123456789" class="inline-block bg-orange-500 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-orange-600">
+                        <i class="fas fa-phone-alt mr-2"></i> GỌI ĐỂ ĐƯỢC HỖ TRỢ NGAY
+                    </a>
+                </div>
+            `;
+
+            document.getElementById('form-section').classList.add('hidden-section');
+            document.getElementById('result-section').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
